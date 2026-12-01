@@ -31,7 +31,9 @@
       "#1a3a20",
       "#6a8a70",
       "#c0d0c8"
-    ]
+    ],
+    "accentLight": "#357343",
+    "accentDark": "#71b07d"
   },
   "trends": [
     {
