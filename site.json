@@ -33,7 +33,9 @@
       "#c0d0c8"
     ],
     "accentLight": "#357343",
-    "accentDark": "#71b07d"
+    "accentDark": "#71b07d",
+    "accentFill": "#3d7a4a",
+    "accentOn": "#ffffff"
   },
   "trends": [
     {
