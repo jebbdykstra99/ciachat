@@ -1,0 +1,73 @@
+{
+  "sourceCommit": "460fee16872b43f2b0cc09047afaf781205951fd",
+  "note": "Pre-existing findings. CI warns on these and fails on any new finding. noindex, pii, path, lock, budget, minAge, legal and stale cannot be listed here.",
+  "counts": {
+    "banner": 1,
+    "links": 1,
+    "site.json": 1,
+    "sitemap": 10,
+    "stylesheet": 2
+  },
+  "findings": [
+    {
+      "code": "banner",
+      "msg": "about.html:107: leftover Preview copy"
+    },
+    {
+      "code": "links",
+      "msg": "index.html: broken internal href on <link>: /apple-touch-icon.png (resolved apple-touch-icon.png)"
+    },
+    {
+      "code": "site.json",
+      "msg": "$: missing required property pixel"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: allied-services.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: cia-history.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: cold-war.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: foia.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: history.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: museums.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: not-agency.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: reading-room.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: sources.html"
+    },
+    {
+      "code": "sitemap",
+      "msg": "indexable page missing from sitemap.xml: speculation.html"
+    },
+    {
+      "code": "stylesheet",
+      "msg": "about.html: external stylesheet https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    },
+    {
+      "code": "stylesheet",
+      "msg": "index.html: external stylesheet https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    }
+  ]
+}
