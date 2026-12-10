@@ -131,8 +131,8 @@ html[data-subx-shell][data-theme="dark"] .watch-credits p{color:var(--watch-mute
 .cc-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .cc-body{padding:16px 48px 16px 20px;min-width:0}
 .cc-eyebrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-.cc-pill{display:inline-flex;align-items:center;min-height:22px;padding:1px 9px;border-radius:999px;background:var(--cc-btn);color:#fff;font:700 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em}
-.cc-kicker{font:700 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cc-accent-ink)}
+.cc-pill{display:inline-flex;align-items:center;min-height:22px;padding:1px 9px;border-radius:999px;background:var(--cc-btn);color:#fff;font:700 13px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em}
+.cc-kicker{font:700 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--cc-accent-ink)}
 .cc-title{margin:0 0 6px;font:700 24px/1.2 "Space Grotesk",Inter,sans-serif;color:var(--cc-ink);letter-spacing:-.01em}
 .cc-dek{margin:0 0 12px;font:400 15px/1.45 Inter,system-ui,sans-serif;color:var(--cc-ink)}
 .cc-chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -143,7 +143,7 @@ html[data-subx-shell][data-theme="dark"] .watch-credits p{color:var(--watch-mute
 .cc-cta:hover{background:var(--cc-btn-hover)}
 .cc-fine{margin:0;font:400 13px/1.4 Inter,system-ui,sans-serif;color:var(--cc-muted)}
 .cc-fine .steward{display:inline-block;padding:0 6px;border:1px solid var(--cc-chip-border);border-radius:999px;font-weight:600;margin-right:4px}
-.cc-credit{margin:8px 0 0;font:400 12px/1.35 Inter,system-ui,sans-serif;color:var(--cc-muted)}
+.cc-credit{margin:8px 0 0;font:400 13px/1.35 Inter,system-ui,sans-serif;color:var(--cc-muted)}
 .cc-hide{position:absolute;top:8px;right:8px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--cc-muted);cursor:pointer;z-index:2}
 .cc-hide:hover{background:rgba(0,0,0,.06)}
 html[data-subx-shell] .cc-card :focus-visible,html[data-subx-shell] .cc-slim :focus-visible{outline:3px solid #0f1419 !important;outline-offset:2px;box-shadow:0 0 0 5px #fff}
@@ -173,7 +173,8 @@ html[data-subx-shell] .cc-card :focus-visible,html[data-subx-shell] .cc-slim :fo
  .cc-credit{grid-area:r}
 }
 @media (max-width:440px){
- .cc-slim .t{display:none}
+ .cc-slim .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .cc-slim a.cc-slim-link{flex-wrap:nowrap}
 }
 html[data-subx-shell][data-theme="dark"] .cc-card,html[data-subx-shell][data-theme="dark"] .cc-slim{
   --cc-ink:#e7e9ea;--cc-muted:#8b98a5;--cc-accent-ink:var(--accent-ink,#71b07d);
@@ -188,4 +189,13 @@ html[data-subx-shell][data-theme="dark"] .cc-card :focus-visible,html[data-subx-
    filters below the logo. The logo bottom is the top chrome height + 55px at every width up to 900px (measured). */
 @media (max-width: 900px){
  .watch-filters{top:calc(var(--subx-top-chrome-h,39px) + 58px)}
+ /* R1: nothing from the scrolled list shows through the band between the top chrome and the sticky filters */
+ .watch-filters::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:58px;background:var(--bg,#fff)}
+}
+html[data-subx-shell][data-theme="dark"] .watch-filters::before{background:var(--bg,#000)}
+
+/* Anchors: #tN lands below the top chrome, the logo band and the sticky filter bar. */
+.watch-item{scroll-margin-top:calc(var(--subx-top-chrome-h,39px) + 200px)}
+@media (max-width: 900px){
+ .watch-item{scroll-margin-top:calc(var(--subx-top-chrome-h,39px) + 258px)}
 }

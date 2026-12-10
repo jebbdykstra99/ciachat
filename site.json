@@ -241,7 +241,7 @@
       {
         "tag": "Watch guide",
         "headline": "Spy shows to stream",
-        "snippet": "The Americans, Slow Horses, Argo and more. Where to stream the best spy shows in the US.",
+        "snippet": "The Americans, Slow Horses, Argo and more. Where to watch the best spy shows in the US.",
         "meta": "25 picks · US",
         "url": "/watch"
       },
@@ -278,7 +278,7 @@
     "hideLabelCard": "Hide the watch guide card",
     "hideLabelBar": "Hide the watch guide bar",
     "image": {
-      "desktop": "/img/watch-hero-ohb-780x420.jpg",
+      "desktop": "/img/center-ohb-480x720.jpg",
       "phone": "/img/phone-thumb-ohb-160x160.jpg",
       "alt": "The Original Headquarters Building of the Central Intelligence Agency in Langley, Virginia, seen from a lawn on a clear day.",
       "credit": "Photo: CIA, public domain (US government work), via Wikimedia Commons"
@@ -510,8 +510,8 @@
     ],
     "notes": "Starter-10 green-light (2026-09-26; prior SubX CMO CLEAR 2026-09-25). Soft locks: no per-agency left-nav; cold-war not default Topic; Vault iced. Factory followable topics: users keep/unfollow/add on their watchlist."
   },
-  "v": 10,
-  "cacheBust": 10,
+  "v": 11,
+  "cacheBust": 11,
   "trustBlurb": "Public sources and FOIA. Speculation labeled. Not official CIA.",
   "redditCrosspost": false,
   "features": {

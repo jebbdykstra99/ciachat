@@ -9,11 +9,11 @@
   function rail(d,el,opts){opts=opts||{};var top=d.railPicks?d.railPicks.map(function(r){return d.titles.filter(function(t){return t.rank===r;})[0];}):d.titles.slice(0,5);
     var h='<figure class="watch-card-media"><img src="'+esc(opts.img||d.images[1].file)+'" alt="'+esc(d.images[1].alt)+'" width="330" height="92"><figcaption>'+esc(d.images[1].credit)+'</figcaption></figure><div class="watch-card-body"><div class="news-item-tag">Watch guide</div><h2 class="news-item-headline" id="watch-card-h">Spy shows to stream</h2><p class="news-item-snippet">Five picks to start with, and where to watch each one in the US.</p><ol class="watch-top">';
     top.forEach(function(t){h+='<li><span class="num" aria-hidden="true">'+t.rank+'</span><div><a class="watch-top-title" href="'+(t.stream.length?esc(t.stream[0].url):'/watch/#t'+t.rank)+'"'+(t.stream.length?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(t.title.replace(/ \(.*\)$/,''))+(t.stream.length?'<span class="sr-only"> (opens in a new tab)</span>':'')+'</a> <span class="watch-kind" data-kind="'+esc(t.label)+'">'+(t.label==='Real'?'Real<span class="sr-only"> (based on real events)</span>':'Fiction')+'</span><span class="hook">'+esc(t.hook)+'</span><span class="row">'+(t.stream.length?'<a class="watch-chip watch-chip-link" href="'+esc(t.stream[0].url)+'" target="_blank" rel="noopener noreferrer">Watch on '+esc(t.stream[0].platform)+'<span class="sr-only"> (opens in a new tab)</span></a>':'<span class="watch-chip">'+esc(t.railChip)+'</span>')+'</span></div></li>';});
-    h+='</ol></div><a class="watch-cta" href="/watch/">See the full watch guide <span aria-hidden="true">&rarr;</span></a><p class="watch-fine"><span class="pill">AI steward</span>Curated by Iris, SubX CMO. Not affiliated with the CIA. US availability checked '+esc(fmtDate(d.availabilityChecked))+'.</p>';
+    h+='</ol></div><a class="watch-cta" href="/watch">See the full watch guide <span aria-hidden="true">&rarr;</span></a><p class="watch-fine"><span class="pill">AI steward</span>Curated by Iris, SubX CMO. Not affiliated with the CIA. US availability checked '+esc(fmtDate(d.availabilityChecked))+'.</p>';
     el.className='news-item watch-card';el.setAttribute('aria-labelledby','watch-card-h');el.innerHTML=h;}
   function pin(d,el){var n=d.titles.length;
     el.className='watch-pin';el.setAttribute('aria-labelledby','watch-pin-h');
-    el.innerHTML='<img src="'+esc(d.images[0].thumb||d.images[0].file)+'" alt="" width="64" height="64"><div><div class="k">Watch guide</div><h2 id="watch-pin-h">Spy shows to stream</h2><p>'+n+' picks, and where to watch each in the US.</p></div><a class="watch-cta" href="/watch/">Open the watch guide <span aria-hidden="true">&rarr;</span></a><p class="credit">Photo: CIA, public domain, via Wikimedia Commons. Not affiliated with the CIA.</p>';}
+    el.innerHTML='<img src="'+esc(d.images[0].thumb||d.images[0].file)+'" alt="" width="64" height="64"><div><div class="k">Watch guide</div><h2 id="watch-pin-h">Spy shows to stream</h2><p>'+n+' picks, and where to watch each in the US.</p></div><a class="watch-cta" href="/watch">Open the watch guide <span aria-hidden="true">&rarr;</span></a><p class="credit">Photo: CIA, public domain, via Wikimedia Commons. Not affiliated with the CIA.</p>';}
   function itemHtml(t,platId,opts){
     var links='';
     if(platId==='buy'){t.buyOrRent.forEach(function(s,i){links+=link(s,i?'sec':'');});t.extraLinks.forEach(function(s){links+=link(s,'sec');});}
@@ -123,6 +123,7 @@
       mount=document.createElement('div');mount.className='watch-page';mount.id='watch-mount';
       chrome.parentNode.insertBefore(mount,chrome.nextSibling);
       WG.page(DATA,mount,{plat:'all',kind:'all'});
+
     }else if(!want&&mount){mount.parentNode.removeChild(mount);}
     setMeta(want);
   }
@@ -221,7 +222,46 @@
       if(!t.querySelector(':scope > .watch-nest-new')){var sp=document.createElement('span');sp.className='watch-nest-new';sp.textContent='NEW';t.appendChild(sp);}
     });
   }
-  function sync(){queued=false;syncRail();syncPin();syncPage();syncCenter();syncNewPill();markVisited();syncFallback();}
+  /* Anchors (#tN): the shell rewrites the URL to ...#home right after load, and on a slow load watch.css and fonts
+     can land after the mount, so the layout above the target keeps shifting. Remember the title anchor (direct open or a
+     click on a /watch#tN link) and, once the guide is mounted, keep it aligned under the sticky chrome until the layout
+     is stable, or until the reader scrolls, taps or types. */
+  var pendingAnchor=/^#t\d+$/.test(location.hash)?location.hash.slice(1):null;
+  var anchorWatching=false,anchorStop=false;
+  function anchorTarget(){
+    var m=document.getElementById('watch-mount');var t=pendingAnchor&&document.getElementById(pendingAnchor);
+    return (t&&m&&m.contains(t))?t:null;
+  }
+  function anchorOff(t){
+    var sm=parseFloat(getComputedStyle(t).scrollMarginTop)||0;
+    var want=Math.max(0,Math.min(t.getBoundingClientRect().top+window.scrollY-sm,document.documentElement.scrollHeight-window.innerHeight));
+    return want-window.scrollY;
+  }
+  function scrollToAnchor(){
+    var t=anchorTarget();if(!t)return;
+    if(Math.abs(anchorOff(t))>2)t.scrollIntoView({behavior:'instant'});
+    if(!anchorWatching)watchAnchor();
+  }
+  function watchAnchor(){
+    anchorWatching=true;var t0=Date.now(),stableSince=Date.now(),lastDoc=null;
+    var stop=function(){anchorStop=true;};
+    ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){window.addEventListener(e,stop,{passive:true,capture:true});});
+    (function tick(){
+      var t=anchorTarget(),now=Date.now();
+      if(!t||anchorStop||now-t0>4000){pendingAnchor=null;anchorWatching=false;return;}
+      var doc=Math.round(t.getBoundingClientRect().top+window.scrollY);
+      if(doc!==lastDoc){lastDoc=doc;stableSince=now;}
+      if(Math.abs(anchorOff(t))>2)window.scrollTo({top:window.scrollY+anchorOff(t),behavior:'instant'});
+      if(now-stableSince>800&&now-t0>1200){pendingAnchor=null;anchorWatching=false;return;}
+      requestAnimationFrame(tick);
+    })();
+  }
+  function anchorFromLink(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;
+    var m=/^(?:https?:\/\/[^\/]+)?\/watch\/?(#t\d+)$/.exec(a.getAttribute('href')||'');
+    if(m&&(!a.host||a.host===location.host)){pendingAnchor=m[1].slice(1);anchorStop=false;setTimeout(queue,0);}
+  }
+  function sync(){queued=false;syncRail();syncPin();syncPage();syncCenter();syncNewPill();markVisited();syncFallback();scrollToAnchor();}
   function queue(){if(queued)return;queued=true;(window.requestAnimationFrame||setTimeout)(sync);}
   function start(){
     var feed=document.getElementById('news-feed'),page=document.getElementById('page-thoughts');
@@ -236,6 +276,7 @@
       var sb=document.getElementById('sidebar');if(sb)new MutationObserver(queue).observe(sb,{childList:true,subtree:true});
     }
     window.addEventListener('popstate',queue);window.addEventListener('hashchange',queue);window.addEventListener('resize',queue);
+    document.addEventListener('click',anchorFromLink,true);
     document.addEventListener('click',queue,true);
     if(NARROW.addEventListener)NARROW.addEventListener('change',queue);
     queue();
