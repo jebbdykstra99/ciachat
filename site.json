@@ -239,6 +239,13 @@
     },
     "outbound": [
       {
+        "tag": "Watch guide",
+        "headline": "Spy shows to stream",
+        "snippet": "The Americans, Slow Horses, Argo and more. Where to watch the best spy shows in the US.",
+        "meta": "25 picks · US",
+        "url": "/watch"
+      },
+      {
         "tag": "Board",
         "headline": "FOIA.gov board",
         "url": "https://www.foia.gov/",
@@ -254,7 +261,48 @@
       }
     ]
   },
+  "centerFeatured": {
+    "enabled": true,
+    "id": "watch-guide",
+    "href": "/watch",
+    "pill": "Featured",
+    "kicker": "Watch guide",
+    "headline": "Spy shows to stream",
+    "dek": "{n} CIA and spy series and films, and where to watch each one in the US.",
+    "chipsLabel": "Top picks in the watch guide",
+    "cta": "Open the watch guide",
+    "chipsFrom": "railPicks",
+    "chipsMax": 5,
+    "fine": "Curated by Iris, SubX CMO. Not affiliated with the CIA.",
+    "finePill": "AI steward",
+    "hideLabelCard": "Hide the watch guide card",
+    "hideLabelBar": "Hide the watch guide bar",
+    "image": {
+      "desktop": "/img/center-ohb-480x720.jpg",
+      "phone": "/img/phone-thumb-ohb-160x160.jpg",
+      "alt": "The Original Headquarters Building of the Central Intelligence Agency in Langley, Virginia, seen from a lawn on a clear day.",
+      "credit": "Photo: CIA, public domain (US government work), via Wikimedia Commons"
+    },
+    "surfaces": {
+      "homeForYou": true,
+      "explore": false
+    },
+    "collapseAfterVisit": true,
+    "dismissible": true,
+    "storageKeys": {
+      "visited": "ciachat.watchCenter.visited",
+      "hidden": "ciachat.watchCenter.hidden"
+    }
+  },
   "nests": [
+    {
+      "slug": "watch",
+      "label": "Watch guide",
+      "parent": null,
+      "kind": "theme",
+      "blurb": "The best CIA and spy shows and films, and where to watch each one in the US.",
+      "nav": true
+    },
     {
       "slug": "sources",
       "label": "Sources",
@@ -440,6 +488,15 @@
         "followDefault": false,
         "adminSeed": true,
         "status": "active"
+      },
+      {
+        "id": "watch",
+        "label": "Watch guide",
+        "kind": "theme",
+        "blurb": "The best CIA and spy shows and films, and where to watch each one in the US.",
+        "followDefault": false,
+        "adminSeed": true,
+        "status": "active"
       }
     ],
     "defaultWatchlist": [
@@ -453,8 +510,8 @@
     ],
     "notes": "Starter-10 green-light (2026-09-26; prior SubX CMO CLEAR 2026-09-25). Soft locks: no per-agency left-nav; cold-war not default Topic; Vault iced. Factory followable topics: users keep/unfollow/add on their watchlist."
   },
-  "v": 8,
-  "cacheBust": 8,
+  "v": 11,
+  "cacheBust": 11,
   "trustBlurb": "Public sources and FOIA. Speculation labeled. Not official CIA.",
   "redditCrosspost": false,
   "features": {

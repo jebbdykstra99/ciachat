@@ -1,0 +1,930 @@
+{
+ "room": "ciachat",
+ "guide": "Spy shows to stream",
+ "curatedBy": "curated by Iris, SubX CMO",
+ "availabilityChecked": "2026-12-09",
+ "region": "US",
+ "titles": [
+  {
+   "rank": 1,
+   "title": "The Americans",
+   "year": 2013,
+   "format": "series",
+   "label": "Real",
+   "labelNote": "Inspired by the 2010 Illegals Program",
+   "origin": "FX series",
+   "why": "A deep cover Soviet couple raises a family in suburban Washington, and the marriage is the real mission.",
+   "stream": [
+    {
+     "platform": "Hulu",
+     "kind": "subscription",
+     "url": "https://www.hulu.com/series/the-americans-6deba130-65fb-4816-acb1-aea5eb940f0f"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/show/the-americans/umc.cmc.340taqazvog69k9m39r8atmpr"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Deep cover family life",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "hulu"
+   ],
+   "group": "stream",
+   "railChip": "Hulu"
+  },
+  {
+   "rank": 2,
+   "title": "Tinker Tailor Soldier Spy",
+   "year": 1979,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "BBC series",
+   "why": "The definitive mole hunt, with Alec Guinness as the patient, weary George Smiley.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Amazon",
+     "kind": "disc",
+     "url": "https://www.amazon.com/dp/B00UGPUAZ4",
+     "note": "Blu-ray, Acorn Media"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "disc",
+     "url": "https://www.amazon.com/dp/B01I0631RO",
+     "note": "DVD, Region 1"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The definitive mole hunt",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy on disc"
+  },
+  {
+   "rank": 3,
+   "title": "Slow Horses",
+   "year": 2022,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Apple TV+ series",
+   "why": "Washed up spies exiled to a shabby office keep landing real cases, and the jokes are as sharp as the plots.",
+   "stream": [
+    {
+     "platform": "Apple TV+",
+     "kind": "subscription",
+     "url": "https://tv.apple.com/us/show/slow-horses/umc.cmc.2szz3fdt71tl1ulnbp8utgq5o"
+    }
+   ],
+   "buyOrRent": [],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Funny and sharp",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "apple"
+   ],
+   "group": "stream",
+   "railChip": "Apple TV+"
+  },
+  {
+   "rank": 4,
+   "title": "The Bureau (Le Bureau des Légendes)",
+   "year": 2015,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Canal+ series",
+   "why": "French agents live under deep cover for years, and the tradecraft feels truer than almost anything on screen.",
+   "stream": [
+    {
+     "platform": "Paramount+",
+     "kind": "subscription",
+     "url": "https://www.paramountplus.com/shows/the-bureau/"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/show/the-bureau/umc.cmc.555hh09oanw2628yjvgomoivi"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "buy",
+     "url": "https://www.amazon.com/gp/video/detail/B09P9MXK5N"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Tradecraft that feels real",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "paramount"
+   ],
+   "group": "stream",
+   "railChip": "Paramount+"
+  },
+  {
+   "rank": 5,
+   "title": "Argo",
+   "year": 2012,
+   "format": "film",
+   "label": "Real",
+   "labelNote": "The 1980 exfiltration of six Americans from Iran",
+   "origin": "Film",
+   "why": "A fake movie crew becomes the cover story for getting six Americans out of Tehran in 1980.",
+   "stream": [
+    {
+     "platform": "Paramount+",
+     "kind": "subscription",
+     "url": "https://www.paramountplus.com/movies/video/ALVE01KWZFSPF1E3HV7T0FF8SVVZ01/"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/argo/umc.cmc.5kilap4s281zja1wlfb2uweyu"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The 1980 Iran exfiltration",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "paramount"
+   ],
+   "group": "stream",
+   "railChip": "Paramount+"
+  },
+  {
+   "rank": 6,
+   "title": "Bridge of Spies",
+   "year": 2015,
+   "format": "film",
+   "label": "Real",
+   "labelNote": "The Abel and Powers swap",
+   "origin": "Film",
+   "why": "A Cold War prisoner exchange on a Berlin bridge, built around Rudolf Abel and Francis Gary Powers.",
+   "stream": [
+    {
+     "platform": "Paramount+",
+     "kind": "subscription",
+     "url": "https://www.paramountplus.com/movies/video/ALVE01M5FZ57C5ESYRX103J392225C/"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/movie/bridge-of-spies/umc.cmc.1mjaubb8ks22deelszdo2s6v5"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The Abel and Powers swap",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "paramount"
+   ],
+   "group": "stream",
+   "railChip": "Paramount+"
+  },
+  {
+   "rank": 7,
+   "title": "Zero Dark Thirty",
+   "year": 2012,
+   "format": "film",
+   "label": "Real",
+   "labelNote": "Dramatized and disputed",
+   "origin": "Film",
+   "why": "The long hunt for Osama bin Laden, dramatized, with some details still disputed.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/zero-dark-thirty/umc.cmc.5ndybc5g6f3yoasfs6bf8jg6x"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "rent",
+     "url": "https://www.amazon.com/gp/video/detail/B0G98V26B2"
+    }
+   ],
+   "extraLinks": [
+    {
+     "platform": "Fandango at Home",
+     "kind": "free with ads",
+     "url": "https://athome.fandango.com/content/browse/details/Zero-Dark-Thirty/396327"
+    }
+   ],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The hunt for bin Laden",
+   "kindLabel": "Based on real events",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 8,
+   "title": "A Spy Among Friends",
+   "year": 2022,
+   "format": "series",
+   "label": "Real",
+   "labelNote": "Philby and Elliott",
+   "origin": "Series",
+   "why": "Kim Philby and his MI6 friend Nicholas Elliott, and the betrayal that ended a friendship.",
+   "stream": [
+    {
+     "platform": "BritBox",
+     "kind": "subscription",
+     "url": "https://www.britbox.com/us/episode/A_Spy_Among_Friends_S1_E1_p0d2t0d3"
+    },
+    {
+     "platform": "MGM+",
+     "kind": "subscription",
+     "url": "https://www.mgmplus.com/series/a-spy-among-friends"
+    }
+   ],
+   "buyOrRent": [],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Philby and Elliott",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "britbox",
+    "mgm"
+   ],
+   "group": "stream",
+   "railChip": "BritBox"
+  },
+  {
+   "rank": 9,
+   "title": "The Spy",
+   "year": 2019,
+   "format": "series",
+   "label": "Real",
+   "labelNote": "Eli Cohen in Syria",
+   "origin": "Netflix series",
+   "why": "Eli Cohen builds a false identity and works his way into Syria in the 1960s.",
+   "stream": [
+    {
+     "platform": "Netflix",
+     "kind": "subscription",
+     "url": "https://www.netflix.com/title/80178151"
+    }
+   ],
+   "buyOrRent": [],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Eli Cohen in Syria",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "netflix"
+   ],
+   "group": "stream",
+   "railChip": "Netflix"
+  },
+  {
+   "rank": 10,
+   "title": "Homeland",
+   "year": 2011,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Showtime series",
+   "why": "The modern CIA drama template, with an analyst chasing a threat nobody else believes in.",
+   "stream": [
+    {
+     "platform": "Netflix",
+     "kind": "subscription",
+     "url": "https://www.netflix.com/title/70180387"
+    },
+    {
+     "platform": "Hulu",
+     "kind": "subscription",
+     "url": "https://www.hulu.com/series/homeland-d5779fa8-8bac-419b-8539-38a8cfeb1505"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/show/homeland/umc.cmc.1n193s6qu86552u7opuewg19d"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The modern CIA drama template",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "netflix",
+    "hulu"
+   ],
+   "group": "stream",
+   "railChip": "Netflix"
+  },
+  {
+   "rank": 11,
+   "title": "The Spy Who Came in from the Cold",
+   "year": 1965,
+   "format": "film",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Film",
+   "why": "A burned out Cold War agent takes one last job in Berlin, and nothing about it is clean.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/the-spy-who-came-in-from-the-cold/umc.cmc.6y0ycvyit46fxe5n77xqk5o6z"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "rent or buy",
+     "url": "https://www.amazon.com/gp/video/detail/B09SZ3C3DH"
+    }
+   ],
+   "extraLinks": [
+    {
+     "platform": "Hoopla",
+     "kind": "library",
+     "url": "https://www.hoopladigital.com/movie/15380403",
+     "note": "Free with a participating library card"
+    }
+   ],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Cold War Berlin, one last job",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 12,
+   "title": "Tinker Tailor Soldier Spy",
+   "year": 2011,
+   "format": "film",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Film",
+   "why": "The film version of the mole hunt, compact and chilly, with Gary Oldman as Smiley.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/tinker-tailor-soldier-spy/umc.cmc.3ougl68zsg3kc5nk260s48zu2"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The mole hunt, on film",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 13,
+   "title": "Fauda",
+   "year": 2015,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Netflix series",
+   "why": "An undercover unit works close to its target in a tense, fast moving thriller.",
+   "stream": [
+    {
+     "platform": "Netflix",
+     "kind": "subscription",
+     "url": "https://www.netflix.com/title/80113612"
+    }
+   ],
+   "buyOrRent": [],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Undercover unit work",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "netflix"
+   ],
+   "group": "stream",
+   "railChip": "Netflix"
+  },
+  {
+   "rank": 14,
+   "title": "Munich",
+   "year": 2005,
+   "format": "film",
+   "label": "Real",
+   "labelNote": "The aftermath of 1972",
+   "origin": "Film",
+   "why": "A Spielberg thriller about the secret response after the 1972 Olympics.",
+   "stream": [
+    {
+     "platform": "Peacock",
+     "kind": "subscription",
+     "url": "https://www.peacocktv.com/watch/asset/movies/munich/81962526-2fc5-392b-9129-c077dc546e6a"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/munich/umc.cmc.6ilrmw0uavt4e87550hllzq54"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "rent or buy",
+     "url": "https://www.amazon.com/gp/video/detail/B00HPS0IT8"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "After the 1972 Olympics",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "peacock"
+   ],
+   "group": "stream",
+   "railChip": "Peacock"
+  },
+  {
+   "rank": 15,
+   "title": "Breach",
+   "year": 2007,
+   "format": "film",
+   "label": "Real",
+   "labelNote": "Catching Robert Hanssen",
+   "origin": "Film",
+   "why": "The FBI operation that caught Robert Hanssen, a mole inside the Bureau for years.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/breach/umc.cmc.mnqt5f58zszqpv64hjreb48p"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Catching Robert Hanssen",
+   "kindLabel": "Based on real events",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 16,
+   "title": "Charlie Wilson's War",
+   "year": 2007,
+   "format": "film",
+   "label": "Real",
+   "labelNote": null,
+   "origin": "Film",
+   "why": "A Texas congressman and a CIA officer push a secret funding effort for Afghanistan.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/charlie-wilsons-war/umc.cmc.6gvcdd8halz00vul097jnzwam"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Congress and the CIA in Afghanistan",
+   "kindLabel": "Based on real events",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 17,
+   "title": "Fair Game",
+   "year": 2010,
+   "format": "film",
+   "label": "Real",
+   "labelNote": "The Valerie Plame exposure",
+   "origin": "Film",
+   "why": "The story of Valerie Plame, a CIA officer whose cover was exposed in 2003.",
+   "stream": [
+    {
+     "platform": "Tubi",
+     "kind": "free with ads",
+     "url": "https://tubitv.com/movies/507620/fair-game"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/fair-game/umc.cmc.66804m8npi1w7ps37s15sf2lo"
+    }
+   ],
+   "extraLinks": [
+    {
+     "platform": "Hoopla",
+     "kind": "library",
+     "url": "https://www.hoopladigital.com/movie/16025860",
+     "note": "Free with a participating library card"
+    }
+   ],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The Valerie Plame exposure",
+   "kindLabel": "Based on real events",
+   "platformIds": [
+    "tubi"
+   ],
+   "group": "stream",
+   "railChip": "Tubi"
+  },
+  {
+   "rank": 18,
+   "title": "The Good Shepherd",
+   "year": 2006,
+   "format": "film",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Film",
+   "why": "One man's career through the early years of the CIA, and what the work costs him.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/the-good-shepherd/umc.cmc.5yo1m989lotybvgj5nv80f8cq"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "rent or buy",
+     "url": "https://www.amazon.com/gp/video/detail/B000P42A22"
+    }
+   ],
+   "extraLinks": [
+    {
+     "platform": "YouTube",
+     "kind": "free with ads",
+     "url": "https://www.youtube.com/watch?v=SQ4t6l467vM",
+     "note": "Free with ads, listed by JustWatch"
+    }
+   ],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "The CIA's founding generation",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 19,
+   "title": "Three Days of the Condor",
+   "year": 1975,
+   "format": "film",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Film",
+   "why": "A CIA reader returns from lunch to find his whole office dead, and no one he can trust.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "rent or buy",
+     "url": "https://tv.apple.com/us/movie/three-days-of-the-condor/umc.cmc.6cia5o6b8obyc3qeods7gxcrt"
+    },
+    {
+     "platform": "Amazon",
+     "kind": "rent or buy",
+     "url": "https://www.amazon.com/gp/video/detail/B0H1W96RRX"
+    }
+   ],
+   "extraLinks": [
+    {
+     "platform": "Hoopla",
+     "kind": "library",
+     "url": "https://www.hoopladigital.com/movie/15193311",
+     "note": "Free with a participating library card"
+    }
+   ],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "A reader who knows too much",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 20,
+   "title": "The Night Manager",
+   "year": 2016,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Series",
+   "why": "A hotel night manager is recruited to get inside an arms dealer's circle.",
+   "stream": [
+    {
+     "platform": "Prime Video",
+     "kind": "subscription",
+     "url": "https://www.amazon.com/gp/video/detail/B0GV5GPDLM"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/show/the-night-manager/umc.cmc.6dh3kg34kvfttyac93nxs8yjm"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Infiltrating an arms dealer",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "prime"
+   ],
+   "group": "stream",
+   "railChip": "Prime Video"
+  },
+  {
+   "rank": 21,
+   "title": "The Little Drummer Girl",
+   "year": 2018,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Series",
+   "why": "An actress is recruited into an elaborate undercover plan that stretches across Europe.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Amazon",
+     "kind": "buy",
+     "url": "https://www.amazon.com/gp/video/detail/B0C54KCVKJ"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "A long con across Europe",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 22,
+   "title": "Jack Ryan",
+   "year": 2018,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Prime Video series",
+   "why": "A young CIA analyst is pulled from his desk and into the field.",
+   "stream": [
+    {
+     "platform": "Prime Video",
+     "kind": "subscription",
+     "url": "https://www.amazon.com/gp/video/detail/B0CNDCMN8R"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/show/tom-clancys-jack-ryan/umc.cmc.5z89t1dbhzwkjojkwubqoo8gm"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "A CIA analyst in the field",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "prime"
+   ],
+   "group": "stream",
+   "railChip": "Prime Video"
+  },
+  {
+   "rank": 23,
+   "title": "The Agency",
+   "year": 2024,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Paramount+ series",
+   "why": "A CIA officer comes home after years undercover, and his past comes with him.",
+   "stream": [
+    {
+     "platform": "Paramount+",
+     "kind": "subscription",
+     "url": "https://www.paramountplus.com/shows/the-agency/"
+    }
+   ],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/show/the-agency/umc.cmc.3dgprgizgt3zso8v3qgaf30uv"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "Back from deep cover",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "paramount"
+   ],
+   "group": "stream",
+   "railChip": "Paramount+"
+  },
+  {
+   "rank": 24,
+   "title": "Deutschland 83",
+   "year": 2015,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Series",
+   "why": "A young East German soldier is sent west as an undercover spy in 1983.",
+   "stream": [],
+   "buyOrRent": [
+    {
+     "platform": "Apple TV",
+     "kind": "buy",
+     "url": "https://tv.apple.com/us/season/season-1/umc.cmc.1w7pbfp297x47ze4lnwtjqjlm?showId=umc.cmc.4tlfhbbwsfeijwbe74so97qv6"
+    }
+   ],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "A Stasi spy in the West",
+   "kindLabel": "Fiction",
+   "platformIds": [],
+   "group": "buy",
+   "railChip": "Buy or rent"
+  },
+  {
+   "rank": 25,
+   "title": "The Sandbaggers",
+   "year": 1978,
+   "format": "series",
+   "label": "Fiction",
+   "labelNote": null,
+   "origin": "Series",
+   "why": "A small British intelligence unit runs risky operations, and office politics is the real enemy.",
+   "stream": [
+    {
+     "platform": "Prime Video",
+     "kind": "subscription",
+     "url": "https://www.amazon.com/gp/video/detail/B074GB7B8C"
+    },
+    {
+     "platform": "BritBox",
+     "kind": "subscription",
+     "url": "https://www.britbox.com/us/episode/The_Sandbaggers_S1_E1_p04nybkm"
+    },
+    {
+     "platform": "Tubi",
+     "kind": "free with ads",
+     "url": "https://tubitv.com/series/300013364/the-sandbaggers"
+    }
+   ],
+   "buyOrRent": [],
+   "extraLinks": [],
+   "availabilityChecked": "2026-12-09",
+   "region": "US",
+   "hook": "A tough 1970s British unit",
+   "kindLabel": "Fiction",
+   "platformIds": [
+    "prime",
+    "britbox",
+    "tubi"
+   ],
+   "group": "stream",
+   "railChip": "Prime Video"
+  }
+ ],
+ "platforms": [
+  {
+   "id": "hulu",
+   "label": "Hulu",
+   "bestRank": 1
+  },
+  {
+   "id": "apple",
+   "label": "Apple TV+",
+   "bestRank": 3
+  },
+  {
+   "id": "paramount",
+   "label": "Paramount+",
+   "bestRank": 4
+  },
+  {
+   "id": "britbox",
+   "label": "BritBox",
+   "bestRank": 8
+  },
+  {
+   "id": "mgm",
+   "label": "MGM+",
+   "bestRank": 8
+  },
+  {
+   "id": "netflix",
+   "label": "Netflix",
+   "bestRank": 9
+  },
+  {
+   "id": "peacock",
+   "label": "Peacock",
+   "bestRank": 14
+  },
+  {
+   "id": "tubi",
+   "label": "Tubi (free)",
+   "bestRank": 17
+  },
+  {
+   "id": "prime",
+   "label": "Prime Video",
+   "bestRank": 20
+  },
+  {
+   "id": "buy",
+   "label": "Buy or rent",
+   "bestRank": null
+  }
+ ],
+ "disclosure": "Room guide. Curated by Iris, SubX CMO, an AI steward. Not affiliated with or endorsed by the CIA.",
+ "images": [
+  {
+   "id": "hero",
+   "file": "img/watch-hero-ohb-1440x420.jpg",
+   "alt": "The Original Headquarters Building of the Central Intelligence Agency in Langley, Virginia, seen from a lawn on a clear day.",
+   "use": "/watch header and phone pinned card thumbnail",
+   "sourceFile": "img/cia-ohb-orig.jpg",
+   "credit": "Photo: CIA, public domain (US government work), via Wikimedia Commons",
+   "thumb": "img/phone-thumb-ohb-160x160.jpg",
+   "creditLong": "Header photo: Original Headquarters Building, Langley, Virginia. Photo by the Central Intelligence Agency, public domain (US government work), via Wikimedia Commons: commons.wikimedia.org/wiki/File:Original_Headquarters_Building_%28OHB%29_-_Flickr_-_The_Central_Intelligence_Agency_%282%29.jpg"
+  },
+  {
+   "id": "rail",
+   "file": "img/rail-nhb-660x240.jpg",
+   "alt": "The New Headquarters Building of the Central Intelligence Agency at dusk, with its glass atrium lit from inside.",
+   "use": "Rail card header strip",
+   "sourceFile": "img/cia-nhb-orig.jpg",
+   "credit": "Photo: CIA, public domain (US government work), via Wikimedia Commons",
+   "creditLong": "Rail card photo: New Headquarters Building, Langley, Virginia. Photo by the Central Intelligence Agency, public domain (US government work), via Wikimedia Commons: commons.wikimedia.org/wiki/File:New_Headquarters_Building_%28NHB%29_-_Flickr_-_The_Central_Intelligence_Agency_%282%29.jpg"
+  }
+ ],
+ "summary": {
+  "titles": 25,
+  "streamGroups": 15,
+  "buyOrRentOnly": 10
+ },
+ "railPicks": [
+  1,
+  3,
+  4,
+  5,
+  6
+ ]
+}
