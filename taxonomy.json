@@ -101,9 +101,18 @@
       "followDefault": false,
       "adminSeed": true,
       "status": "active"
+    },
+    {
+      "id": "watch",
+      "label": "Watch guide",
+      "kind": "theme",
+      "blurb": "The best CIA and spy shows and films, and where to stream each one in the US.",
+      "followDefault": false,
+      "adminSeed": true,
+      "status": "active"
     }
   ],
-  "topicCount": 11,
+  "topicCount": 12,
   "defaultWatchlist": [
     "sources",
     "foia",

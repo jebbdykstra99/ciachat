@@ -1,0 +1,147 @@
+/* Reference renderer for the ciachat watch guide. Reads watch.json (same shape as watch-data.json).
+   No dependencies. Escapes all strings. Builds: rail card, phone pinned card, /watch page with filters. */
+(function(){
+  var ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function fmtDate(iso){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var p=iso.split('-');return m[+p[1]-1]+' '+(+p[2])+', '+p[0];}
+  function verb(s){var k=s.kind;if(k==='subscription')return 'Watch on '+s.platform;if(k==='free with ads')return 'Watch free on '+s.platform;if(k==='library')return 'Free with a library card on '+s.platform;if(k==='disc')return 'Buy the disc on '+s.platform+(s.note?' ('+s.note+')':'');if(k==='buy')return 'Buy on '+s.platform;if(k==='rent')return 'Rent on '+s.platform;if(k==='rent or buy')return 'Rent or buy on '+s.platform;return s.platform;}
+  function link(s,cls){return '<a class="watch-link'+(cls?' '+cls:'')+'" href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(verb(s))+ICON+'<span class="sr-only"> (opens in a new tab)</span></a>';}
+  function rail(d,el,opts){opts=opts||{};var top=d.railPicks?d.railPicks.map(function(r){return d.titles.filter(function(t){return t.rank===r;})[0];}):d.titles.slice(0,5);
+    var h='<figure class="watch-card-media"><img src="'+esc(opts.img||d.images[1].file)+'" alt="'+esc(d.images[1].alt)+'" width="330" height="92"><figcaption>'+esc(d.images[1].credit)+'</figcaption></figure><div class="watch-card-body"><div class="news-item-tag">Watch guide</div><h2 class="news-item-headline" id="watch-card-h">Spy shows to stream</h2><p class="news-item-snippet">Five picks to start with, and where to watch each one in the US.</p><ol class="watch-top">';
+    top.forEach(function(t){h+='<li><span class="num" aria-hidden="true">'+t.rank+'</span><div><a class="watch-top-title" href="'+(t.stream.length?esc(t.stream[0].url):'/watch/#t'+t.rank)+'"'+(t.stream.length?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(t.title.replace(/ \(.*\)$/,''))+'</a> <span class="watch-kind" data-kind="'+esc(t.label)+'">'+(t.label==='Real'?'Real<span class="sr-only"> (based on real events)</span>':'Fiction')+'</span><span class="hook">'+esc(t.hook)+'</span><span class="row">'+(t.stream.length?'<a class="watch-chip watch-chip-link" href="'+esc(t.stream[0].url)+'" target="_blank" rel="noopener noreferrer">Watch on '+esc(t.stream[0].platform)+'<span class="sr-only"> (opens in a new tab)</span></a>':'<span class="watch-chip">'+esc(t.railChip)+'</span>')+'</span></div></li>';});
+    h+='</ol></div><a class="watch-cta" href="/watch/">See the full watch guide <span aria-hidden="true">&rarr;</span></a><p class="watch-fine"><span class="pill">AI steward</span>Curated by Iris, SubX CMO. Not affiliated with the CIA. US availability checked '+esc(fmtDate(d.availabilityChecked))+'.</p>';
+    el.className='news-item watch-card';el.setAttribute('aria-labelledby','watch-card-h');el.innerHTML=h;}
+  function pin(d,el){var n=d.titles.length;
+    el.className='watch-pin';el.setAttribute('aria-labelledby','watch-pin-h');
+    el.innerHTML='<img src="'+esc(d.images[0].thumb||d.images[0].file)+'" alt="" width="64" height="64"><div><div class="k">Watch guide</div><h2 id="watch-pin-h">Spy shows to stream</h2><p>'+n+' picks, and where to watch each in the US.</p></div><a class="watch-cta" href="/watch/">Open the watch guide <span aria-hidden="true">&rarr;</span></a><p class="credit">Photo: CIA, public domain, via Wikimedia Commons. Not affiliated with the CIA.</p>';}
+  function itemHtml(t,platId,opts){
+    var links='';
+    if(platId==='buy'){t.buyOrRent.forEach(function(s,i){links+=link(s,i?'sec':'');});t.extraLinks.forEach(function(s){links+=link(s,'sec');});}
+    else{var order=t.stream.slice().sort(function(a,b){return (a.platform===opts.platLabel?-1:0)-(b.platform===opts.platLabel?-1:0);});
+      order.forEach(function(s,i){if(s.platform===opts.platLabel)links+=link(s,'');});
+    }
+    var also='';
+    if(platId!=='buy'){var others=t.stream.filter(function(s){return s.platform!==opts.platLabel;}).map(function(s){return s.platform;});
+      if(others.length)also='<p class="watch-also">Also on '+esc(others.join(', '))+'.'+(t.buyOrRent.length?' Buy or rent options below.':'')+'</p>';
+      if(t.buyOrRent.length){also+= '<div class="watch-links" style="margin-top:8px">'+t.buyOrRent.map(function(s){return link(s,'sec');}).join('')+'</div>';}
+    }
+    var note=t.labelNote?'<span class="note">'+esc(t.labelNote)+'</span>':'';
+    return '<li class="watch-item"'+(platId===opts.firstFor[t.rank]?' id="t'+t.rank+'"':'')+' data-rank="'+t.rank+'" data-kind="'+esc(t.label)+'"><span class="rank" aria-hidden="true">'+t.rank+'</span><div><h3>'+esc(t.title)+'<span class="yr">'+esc(t.year)+' · '+esc(t.format)+'</span></h3><div class="tags"><span class="watch-kind" data-kind="'+esc(t.label)+'">'+esc(t.kindLabel)+'</span>'+note+'</div><p class="why">'+esc(t.why)+'</p><div class="watch-links">'+links+'</div>'+also+(platId==='buy'&&t.rank===2?'<p class="watch-flag">No US streaming, rental or digital purchase found. Disc only.</p>':'')+'</div></li>';
+  }
+  function page(d,el,state){state=state||{plat:'all',kind:'all'};
+    var plats=d.platforms;var firstFor={};
+    plats.forEach(function(p){d.titles.forEach(function(t){var inP=p.id==='buy'?t.group==='buy':t.platformIds.indexOf(p.id)>-1;if(inP&&!firstFor[t.rank])firstFor[t.rank]=p.id;});});
+    var h='';
+    h+='<figure class="watch-hero"><img src="'+esc(d.images[0].file)+'" alt="'+esc(d.images[0].alt)+'" width="1440" height="420"><figcaption>'+esc(d.images[0].credit)+'</figcaption></figure>';
+    h+='<header class="watch-head"><div class="watch-crumb"><a href="/">ciachat</a> / Watch guide</div><span class="k">Watch guide</span><h1>Spy shows to stream</h1><p>The best CIA and spy series and films, and where to watch each one in the US. Start at number one and work down, or pick your streaming service.</p><p>Some titles are based on real events and some are pure fiction. Each one is labeled. Label speculation as speculation when you talk about them in the room.</p><div class="watch-meta"><span><strong>Availability checked '+esc(fmtDate(d.availabilityChecked))+', US.</strong> Catalogs change, so tap through to confirm.</span><span>Curated by Iris, SubX CMO, an AI steward.</span><span>Room guide. Not affiliated with or endorsed by the CIA.</span></div></header>';
+    h+='<section class="watch-filters" aria-labelledby="wf-h"><h2 id="wf-h">Filter</h2><div class="watch-filter-row scroll" role="group" aria-label="Streaming service"><button class="watch-fbtn" type="button" data-plat="all" aria-pressed="'+(state.plat==='all')+'">All services</button>';
+    plats.forEach(function(p){h+='<button class="watch-fbtn" type="button" data-plat="'+p.id+'" aria-pressed="'+(state.plat===p.id)+'">'+esc(p.label)+'</button>';});
+    h+='</div><div class="watch-filter-row" role="group" aria-label="Real or fiction"><button class="watch-fbtn" type="button" data-kind="all" aria-pressed="'+(state.kind==='all')+'">All titles</button><button class="watch-fbtn" type="button" data-kind="Real" aria-pressed="'+(state.kind==='Real')+'">Based on real events</button><button class="watch-fbtn" type="button" data-kind="Fiction" aria-pressed="'+(state.kind==='Fiction')+'">Fiction</button></div><p class="sr-only" id="wf-status" role="status" aria-live="polite"></p></section>';
+    var shown=0,seenRanks=[];
+    plats.forEach(function(p){
+      if(state.plat!=='all'&&state.plat!==p.id)return;
+      var items=d.titles.filter(function(t){var inP=p.id==='buy'?t.group==='buy':t.platformIds.indexOf(p.id)>-1;return inP&&(state.kind==='all'||t.label===state.kind);});
+      if(!items.length)return;items.forEach(function(t){if(seenRanks.indexOf(t.rank)<0)seenRanks.push(t.rank);});
+      var sub=p.id==='buy'?'Not on a US subscription service right now. Pick a store to rent or buy, or borrow with a library card where noted.':p.id==='tubi'?'Free with ads.':'Included with '+p.label+'.';
+      h+='<section class="watch-group" aria-labelledby="g-'+p.id+'"><h2 id="g-'+p.id+'">'+esc(p.label)+' <span class="n">'+items.length+' '+(items.length===1?'title':'titles')+'</span></h2><p class="sub">'+esc(sub)+'</p><ol class="watch-list">';
+      items.forEach(function(t){h+=itemHtml(t,p.id,{platLabel:(d.platforms.filter(function(x){return x.id===p.id;})[0]||{}).label==='Tubi (free)'?'Tubi':p.label,firstFor:firstFor});});
+      h+='</ol></section>';
+    });
+    shown=seenRanks.length;
+    if(!shown)h+='<p class="watch-empty">No titles match this filter. Try All services.</p>';
+    h+='<aside class="watch-credits" aria-labelledby="cr-h"><h2 id="cr-h">Photo credits</h2><ul>'+d.images.map(function(i){return '<li>'+esc(i.creditLong||i.credit).replace(/commons\.wikimedia\.org\/wiki\/\S+$/,function(m){return '<a href="https://'+m+'" target="_blank" rel="noopener noreferrer">Commons file page<span class="sr-only"> (opens in a new tab)</span></a>';})+'</li>';}).join('')+'</ul><p style="margin:8px 0 0;font-size:13px;color:#536471">This is a room guide by ciachat, a SubX room. It is not affiliated with, endorsed by or connected to the Central Intelligence Agency. Photos show public buildings and are not an official use of any CIA mark.</p></aside>';
+    el.innerHTML=h;
+    el.querySelectorAll('[data-plat]').forEach(function(b){b.addEventListener('click',function(){page(d,el,{plat:b.getAttribute('data-plat'),kind:state.kind});});});
+    el.querySelectorAll('[data-kind]').forEach(function(b){if(b.tagName==='BUTTON')b.addEventListener('click',function(){page(d,el,{plat:state.plat,kind:b.getAttribute('data-kind')});});});
+    var st=el.querySelector('#wf-status');if(st)st.textContent=shown+' titles shown.';
+  }
+  window.WatchGuide={rail:rail,pin:pin,page:page};
+})();
+
+/* ciachat watch guide: room module (layer 2d, DOM only, loads after the pinned shell).
+   Mounts the rail card, the phone pinned card and the /watch guide from /watch.json using the renderer above.
+   No core change: it only adds nodes next to Shared Shell nodes and removes its own. */
+(function(){
+  'use strict';
+  var WG=window.WatchGuide;if(!WG)return;
+  var DATA=null,queued=false,orig=null;
+  var NARROW=window.matchMedia('(max-width: 900px)');
+  var PAGE_TITLE='Spy shows to stream | ciachat';
+  var PAGE_DESC='The best CIA and spy series and films, and where to watch each one in the US. A ciachat room guide. Not official CIA.';
+  function onWatchPath(){return /^\/watch\/?$/.test(location.pathname);}
+  function abs(p){return p&&p.charAt(0)!=='/'?'/'+p:p;}
+  function railVisible(feed){return !!(feed&&feed.getClientRects().length);}
+  function metaDesc(){return document.querySelector('meta[name="description"]');}
+  function setMeta(on){
+    var m=metaDesc();
+    if(on){
+      if(!orig)orig={t:document.title,d:m?m.getAttribute('content'):null};
+      if(document.title!==PAGE_TITLE)document.title=PAGE_TITLE;
+      if(m&&m.getAttribute('content')!==PAGE_DESC)m.setAttribute('content',PAGE_DESC);
+    }else if(orig){
+      /* put back only what we set: another page may have written its own title since */
+      if(document.title===PAGE_TITLE)document.title=orig.t;
+      if(m&&orig.d!==null&&m.getAttribute('content')===PAGE_DESC)m.setAttribute('content',orig.d);
+      orig=null;
+    }
+  }
+  function isBrief(){var t=document.querySelector('.right-panel-title');return !!t&&t.textContent.trim()==='Room Brief';}
+  function syncRail(){
+    var feed=document.getElementById('news-feed');if(!feed)return;
+    var fb=feed.querySelector('a.news-item[href="/watch"]');
+    var card=feed.querySelector(':scope > .watch-card');
+    if(!isBrief()){
+      /* nest pages have their own rail: no card there, and drop ours if the rail switched */
+      if(card&&card.parentNode)card.parentNode.removeChild(card);
+    }else if(DATA&&railVisible(feed)){
+      if(!card){card=document.createElement('section');WG.rail(DATA,card);feed.insertBefore(card,feed.firstChild);}
+      if(fb&&fb.parentNode)fb.parentNode.removeChild(fb);
+    }else if(fb){
+      /* fallback card (site.json rail.outbound): keep it, and open /watch in the same tab */
+      fb.removeAttribute('target');fb.removeAttribute('rel');
+    }
+  }
+  function syncPin(){
+    var page=document.getElementById('page-thoughts');if(!page)return;
+    var tabs=page.querySelector(':scope > .thoughts-tabs');
+    var chrome=document.getElementById('nest-chrome');
+    var pin=page.querySelector(':scope > .watch-pin');
+    var home=!!chrome&&chrome.hasAttribute('hidden')&&!onWatchPath();
+    var foryou=!!(tabs&&tabs.querySelector('[data-thoughts-tab="foryou"].active'));
+    var want=!!(DATA&&NARROW.matches&&home&&foryou);
+    if(want&&!pin){pin=document.createElement('section');WG.pin(DATA,pin);tabs.parentNode.insertBefore(pin,tabs.nextSibling);}
+    else if(!want&&pin)pin.parentNode.removeChild(pin);
+  }
+  function syncPage(){
+    var page=document.getElementById('page-thoughts');if(!page)return;
+    var chrome=document.getElementById('nest-chrome');
+    var mount=document.getElementById('watch-mount');
+    var want=!!(DATA&&onWatchPath()&&chrome&&!chrome.hasAttribute('hidden'));
+    if(want&&!mount){
+      mount=document.createElement('div');mount.className='watch-page';mount.id='watch-mount';
+      chrome.parentNode.insertBefore(mount,chrome.nextSibling);
+      WG.page(DATA,mount,{plat:'all',kind:'all'});
+    }else if(!want&&mount){mount.parentNode.removeChild(mount);}
+    setMeta(want);
+  }
+  function sync(){queued=false;syncRail();syncPin();syncPage();}
+  function queue(){if(queued)return;queued=true;(window.requestAnimationFrame||setTimeout)(sync);}
+  function start(){
+    var feed=document.getElementById('news-feed'),page=document.getElementById('page-thoughts');
+    if(window.MutationObserver){
+      var mo=new MutationObserver(queue);
+      if(feed)mo.observe(feed,{childList:true});
+      var rt=document.querySelector('.right-panel-title');if(rt)mo.observe(rt,{childList:true,characterData:true,subtree:true});
+      if(page){mo.observe(page,{childList:true});mo.observe(page,{attributes:true,subtree:true,attributeFilter:['class','hidden']});}
+    }
+    window.addEventListener('popstate',queue);window.addEventListener('hashchange',queue);window.addEventListener('resize',queue);
+    document.addEventListener('click',queue,true);
+    if(NARROW.addEventListener)NARROW.addEventListener('change',queue);
+    queue();
+  }
+  fetch('/watch.json?v=1',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('watch.json '+r.status);return r.json();}).then(function(d){
+    (d.images||[]).forEach(function(i){i.file=abs(i.file);if(i.thumb)i.thumb=abs(i.thumb);});
+    DATA=d;queue();
+  }).catch(function(){queue();});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

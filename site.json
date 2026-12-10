@@ -239,6 +239,13 @@
     },
     "outbound": [
       {
+        "tag": "Watch guide",
+        "headline": "Spy shows to stream",
+        "snippet": "The Americans, Slow Horses, Argo and more. Where to stream the best spy shows in the US.",
+        "meta": "25 picks · US",
+        "url": "/watch"
+      },
+      {
         "tag": "Board",
         "headline": "FOIA.gov board",
         "url": "https://www.foia.gov/",
@@ -255,6 +262,14 @@
     ]
   },
   "nests": [
+    {
+      "slug": "watch",
+      "label": "Watch guide",
+      "parent": null,
+      "kind": "theme",
+      "blurb": "The best CIA and spy shows and films, and where to stream each one in the US.",
+      "nav": true
+    },
     {
       "slug": "sources",
       "label": "Sources",
@@ -440,6 +455,15 @@
         "followDefault": false,
         "adminSeed": true,
         "status": "active"
+      },
+      {
+        "id": "watch",
+        "label": "Watch guide",
+        "kind": "theme",
+        "blurb": "The best CIA and spy shows and films, and where to stream each one in the US.",
+        "followDefault": false,
+        "adminSeed": true,
+        "status": "active"
       }
     ],
     "defaultWatchlist": [
@@ -453,8 +477,8 @@
     ],
     "notes": "Starter-10 green-light (2026-09-26; prior SubX CMO CLEAR 2026-09-25). Soft locks: no per-agency left-nav; cold-war not default Topic; Vault iced. Factory followable topics: users keep/unfollow/add on their watchlist."
   },
-  "v": 8,
-  "cacheBust": 8,
+  "v": 9,
+  "cacheBust": 9,
   "trustBlurb": "Public sources and FOIA. Speculation labeled. Not official CIA.",
   "redditCrosspost": false,
   "features": {
