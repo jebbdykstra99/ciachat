@@ -195,7 +195,15 @@ html[data-subx-shell][data-theme="dark"] .cc-card :focus-visible,html[data-subx-
 html[data-subx-shell][data-theme="dark"] .watch-filters::before{background:var(--bg,#000)}
 
 /* Anchors: #tN lands below the top chrome, the logo band and the sticky filter bar. */
-.watch-item{scroll-margin-top:calc(var(--subx-top-chrome-h,39px) + 200px)}
+.watch-item{scroll-margin-top:calc(var(--subx-top-chrome-h,39px) + 232px)}
 @media (max-width: 900px){
  .watch-item{scroll-margin-top:calc(var(--subx-top-chrome-h,39px) + 258px)}
+}
+
+/* Phone slim bar (<=900px): the CTA becomes a 32x32 arrow button. Its text stays in the DOM, visually hidden,
+   and names the link (aria-label on the link). The headline keeps nowrap + ellipsis as a fallback. */
+@media (max-width: 900px){
+ .cc-slim .go{flex:none;box-sizing:border-box;width:32px;height:32px;min-width:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--cc-line);border-radius:999px}
+ .cc-slim .go > span[aria-hidden]{font-size:18px;line-height:1}
+ .cc-slim .go-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }

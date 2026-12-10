@@ -155,7 +155,7 @@
       '<p class="cc-credit">'+esc(im.credit||'')+'</p></div></div>';
   }
   function slimHtml(c){
-    return '<span class="cc-kicker">'+esc(c.kicker||'')+'</span><a class="cc-slim-link" href="'+esc(c.href||'/watch')+'"><span class="t">'+esc(c.headline||'')+'</span><span class="go">'+esc(c.cta||'')+' <span aria-hidden="true">&rarr;</span></span></a>'+hideBtn(c.hideLabelBar||'Hide');
+    return '<span class="cc-kicker">'+esc(c.kicker||'')+'</span><a class="cc-slim-link" href="'+esc(c.href||'/watch')+'"><span class="t">'+esc(c.headline||'')+'</span><span class="go"><span class="go-text">'+esc(c.cta||'')+'</span> <span aria-hidden="true">&rarr;</span></span></a>'+hideBtn(c.hideLabelBar||'Hide');
   }
   function homeForYou(){
     var page=document.getElementById('page-thoughts');if(!page)return null;
@@ -242,17 +242,25 @@
     if(Math.abs(anchorOff(t))>2)t.scrollIntoView({behavior:'instant'});
     if(!anchorWatching)watchAnchor();
   }
+  var ANCHOR_EVENTS=['wheel','touchstart','keydown','pointerdown'],anchorStopFn=null;
+  function dropAnchorListeners(){
+    if(!anchorStopFn)return;
+    ANCHOR_EVENTS.forEach(function(e){window.removeEventListener(e,anchorStopFn,{capture:true});});
+    anchorStopFn=null;
+  }
   function watchAnchor(){
+    if(anchorWatching)return;
     anchorWatching=true;var t0=Date.now(),stableSince=Date.now(),lastDoc=null;
     var stop=function(){anchorStop=true;};
-    ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){window.addEventListener(e,stop,{passive:true,capture:true});});
+    anchorStopFn=stop;
+    ANCHOR_EVENTS.forEach(function(e){window.addEventListener(e,stop,{passive:true,capture:true});});
     (function tick(){
       var t=anchorTarget(),now=Date.now();
-      if(!t||anchorStop||now-t0>4000){pendingAnchor=null;anchorWatching=false;return;}
+      if(!t||anchorStop||now-t0>4000){pendingAnchor=null;anchorWatching=false;dropAnchorListeners();return;}
       var doc=Math.round(t.getBoundingClientRect().top+window.scrollY);
       if(doc!==lastDoc){lastDoc=doc;stableSince=now;}
       if(Math.abs(anchorOff(t))>2)window.scrollTo({top:window.scrollY+anchorOff(t),behavior:'instant'});
-      if(now-stableSince>800&&now-t0>1200){pendingAnchor=null;anchorWatching=false;return;}
+      if(now-stableSince>800&&now-t0>1200){pendingAnchor=null;anchorWatching=false;dropAnchorListeners();return;}
       requestAnimationFrame(tick);
     })();
   }
